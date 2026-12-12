@@ -31,7 +31,7 @@ footer { margin-top:48px; color:var(--dim); font-size:.85rem; border-top:1px sol
 <main>
 <a class="back" href="./">← 잿빛 탑의 기사 · Knight of the Ashen Tower</a>
 <h1>개인정보처리방침 — 잿빛 탑의 기사</h1>
-<p>시행일: 2026-12-03 (온라인 랭킹 추가)<br>개발자: ashen dev.<br>연락처: jsm89771@naver.com</p>
+<p>시행일: 2026-12-12 (앱 무결성 확인 추가)<br>개발자: ashen dev.<br>연락처: jsm89771@naver.com</p>
 <p>「잿빛 탑의 기사」(이하 "게임")는 이용자의 개인정보를 소중히 여기며, 다음과 같이 처리합니다.</p>
 <h2>1. 수집하는 정보</h2>
 <p>개발자는 이용자의 개인정보(이름, 이메일, 전화번호, 위치, 연락처 등)를 <strong>직접 수집하거나 서버에 저장하지 않습니다.</strong> 회원가입이나 로그인도 없습니다.</p>
@@ -67,6 +67,8 @@ Google이 파트너의 앱에서 정보를 사용하는 방식: <a href="https:/
 </li><li>
 <strong>목적</strong>: 순위 표시, 같은 플레이어의 기록을 한 줄로 묶기, 조작된 기록 걸러내기
 </li><li>
+<strong>앱 무결성 확인(Google Play Integrity API)</strong>: 조작된 앱에서 온 기록을 걸러내기 위해, 기록이나 결투 결과를 보낼 때 Google Play가 앱과 기기가 정상인지 확인합니다. 이 과정에서 Google이 앱 정보(패키지 이름·버전·서명 인증서), 이용자의 Google Play 앱 이용 권한 상태, 기기 확인 정보를 처리하며, 이 정보는 암호화되어 전송됩니다. 개발자의 서버에는 확인 <strong>결과</strong>(정상 여부와 이유, 횟수, 앱 버전, 마지막 확인 시각)만 위 해시와 함께 저장되고, 이용자를 추적하는 데 쓰지 않습니다.
+</li><li>
 <strong>공개 범위</strong>: 닉네임과 기록(전투력·층·레벨·날짜)은 랭킹 화면에서 다른 플레이어에게 보입니다.
 </li><li>
 <strong>처리 위탁·국외 이전</strong>: 랭킹 서버는 <strong>Cloudflare, Inc.</strong>(Cloudflare Workers·D1)에서 운영되며, 해외에 있는 서버에서 처리될 수 있습니다. 통신 과정에서 Cloudflare가 IP 주소를 보안·전송 목적으로 처리할 수 있으나, 개발자는 IP 주소를 저장하지 않습니다.
@@ -85,7 +87,7 @@ Google이 파트너의 앱에서 정보를 사용하는 방식: <a href="https:/
 <p>개인정보에 관한 문의: jsm89771@naver.com</p>
 <hr>
 <h1>Privacy Policy — Knight of the Ashen Tower</h1>
-<p>Effective date: 2026-12-03 (online ranking added)<br>Developer: ashen dev.<br>Contact: jsm89771@naver.com</p>
+<p>Effective date: 2026-12-12 (app integrity check added)<br>Developer: ashen dev.<br>Contact: jsm89771@naver.com</p>
 <ol><li>
 <strong>Information we collect</strong> — The developer does <strong>not directly collect or store</strong> any personal information (name, email, phone number, location, contacts, etc.), and there is no account or login. Game progress (records, gear, skills, settings, a randomly generated in-game nickname, and the on-device ranking) is <strong>stored on your device</strong>; only the run records you post to the <strong>online ranking</strong> (4) are sent to the developer's ranking server. Google processes some information to provide purchases (2) and ads (3), as described below.
 </li><li>
@@ -113,6 +115,8 @@ Google Privacy Policy: <a href="https://policies.google.com/privacy">https://pol
 <strong>Online ranking</strong> — When a run ends, a record that passes the game's integrity check is posted automatically to the online ranking where players compete.
 <ul><li>
 <em>Information sent and stored</em>: your in-game nickname (a randomly generated title and number), power, floor reached, level, kills, play time, record date, game version, and a <strong>hashed value of a random ID created on this device</strong>. The ID itself, your name, email, advertising ID and device information are not sent.
+</li><li>
+<em>App integrity check (Google Play Integrity API)</em>: To filter out records from tampered apps, Google Play verifies the app and device when a record or duel result is sent. Google processes app information (package name, version, signing certificate), your Google Play license status for the app, and device attestation information, encrypted in transit. Our server stores only the <em>result</em> (whether it passed and why, counts, app version, time of the last check) together with the hashed value above, and it is never used to track you.
 </li><li>
 <em>Purposes</em>: showing rankings, keeping one entry per player, and filtering out manipulated records.
 </li><li>
