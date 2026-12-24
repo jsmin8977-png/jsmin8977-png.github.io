@@ -48,7 +48,7 @@ footer { margin-top:48px; color:var(--dim); font-size:.85rem; border-top:1px sol
 </li></ol>
 <h2>삭제되는 정보</h2>
 <ul><li>
-온라인 랭킹에 저장된 정보 전부: 닉네임(꾸밈말·호칭·번호), 전투력, 도달한 층, 레벨, 처치 수, 플레이 시간, 기록 날짜, 게임 버전, 기기 식별 번호를 변환한 값(해시)
+온라인 랭킹에 저장된 정보 전부: 닉네임(꾸밈말·호칭·번호), 전투력, 도달한 층, 레벨, 처치 수, 플레이 시간, 기록 날짜, 게임 버전, 기기 식별 번호를 변환한 값(해시), 이용 제한 확인용으로 기기 식별자와 Google Play 게임즈 플레이어 ID를 변환한 값(해시, 버전 1.4.9부터)
 </li><li>
 결투에 저장된 정보 전부: 결투 기사의 장비·스탯·스킬·외형, 결투 점수, 상대와 승패 기록
 </li></ul>
@@ -57,6 +57,8 @@ footer { margin-top:48px; color:var(--dim); font-size:.85rem; border-top:1px sol
 삭제 후 랭킹 서버에는 남지 않습니다. 다만 서버 운영사(Cloudflare)의 자동 복구 기록에 <strong>최대 30일</strong> 동안 남아 있다가 완전히 지워집니다.
 </li><li>
 부정 이용으로 차단된 기기는 차단을 유지하기 위해 변환한 값(해시)과 차단 이유만 남깁니다.
+</li><li>
+버전 1.4.9부터 결제 문의·부정 이용 확인을 위해 따로 보관한 주문 정보(주문번호·상품·금액·시각·상태)가 있으면, 요청 때 랭킹 기록과의 연결을 지웁니다. 주문 정보 자체는 Google Play와 법에 따른 매출 기록에 남을 수 있습니다.
 </li><li>
 개발자는 이름·이메일·전화번호·광고 ID·IP 주소를 저장하지 않으므로 그 밖에 지울 정보는 없습니다. (삭제 요청 메일은 처리 후 지웁니다.)
 </li></ul>
@@ -91,7 +93,7 @@ We will delete the record <strong>within 7 days</strong> and reply to confirm.
 </li></ol>
 <h2>Data that is deleted</h2>
 <ul><li>
-Everything stored for the online ranking: nickname (title and number), power, floor reached, level, kills, play time, record date, game version, and the hashed device ID
+Everything stored for the online ranking: nickname (title and number), power, floor reached, level, kills, play time, record date, game version, the hashed device ID, and the hashed values of the device identifier and Google Play Games player ID used to enforce restrictions (from version 1.4.9)
 </li><li>
 Everything stored for duels: your duel knight's gear, stats, skills and appearance, duel score, opponents and win/loss results
 </li></ul>
@@ -99,7 +101,9 @@ Everything stored for duels: your duel knight's gear, stats, skills and appearan
 <ul><li>
 After deletion nothing remains on the ranking server, except that the server provider's (Cloudflare) automatic recovery history keeps it for <strong>up to 30 days</strong> before it is permanently removed.
 </li><li>
-For devices blocked for abuse, only the hashed ID and the reason are kept so that the block stays in effect.
+For players blocked for abuse, only the hashed values and the reason are kept so that the block stays in effect.
+</li><li>
+From version 1.4.9, if order information (order number, item, amount, time, status) was kept separately to handle purchase inquiries or detect abuse, its link to your ranking record is removed on request. The order itself may remain with Google Play and in sales records required by law.
 </li><li>
 The developer does not store names, email addresses, phone numbers, advertising IDs or IP addresses, so there is nothing else to delete. (Deletion request emails are deleted after processing.)
 </li></ul>

@@ -31,7 +31,7 @@ footer { margin-top:48px; color:var(--dim); font-size:.85rem; border-top:1px sol
 <main>
 <a class="back" href="./">← 잿빛 탑의 기사 · Knight of the Ashen Tower</a>
 <h1>개인정보처리방침 — 잿빛 탑의 기사</h1>
-<p>시행일: 2026-12-23 (부정 이용 확인에 쓰는 기록 설명 추가)<br>개발자: ashen dev.<br>연락처: jsm89771@naver.com</p>
+<p>시행일: 2026-12-24 (버전 1.4.9부터: 이용 제한 확인용 기기·계정 값, 주문 확인용 번호 설명 추가)<br>개발자: ashen dev.<br>연락처: jsm89771@naver.com</p>
 <p>「잿빛 탑의 기사」(이하 "게임")는 이용자의 개인정보를 소중히 여기며, 다음과 같이 처리합니다.</p>
 <h2>1. 수집하는 정보</h2>
 <p>개발자는 이용자의 개인정보(이름, 이메일, 전화번호, 위치, 연락처 등)를 <strong>직접 수집하거나 서버에 저장하지 않습니다.</strong> 게임 자체의 회원가입은 없으며, 휴대전화와 PC에서 이어 하기 위한 <strong>Google 계정 저장</strong>에만 Google Play 게임즈 로그인을 사용합니다.</p>
@@ -43,7 +43,7 @@ footer { margin-top:48px; color:var(--dim); font-size:.85rem; border-top:1px sol
 </li><li>
 <strong>Google에 저장되는 정보</strong>: 위의 게임 진행 기록(이 게임에서 만든 무작위 식별 번호와 구매한 상품 표시 포함), 저장한 시각, 게임 버전, 기기 모델 이름.
 </li><li>
-<strong>게임이 받는 정보</strong>: Google Play 게임즈의 플레이어 ID와 표시 이름. 기기 안에서 어느 계정에 저장했는지 구분하고 화면에 보여 주는 데만 쓰며, 개발자의 서버로 보내지 않습니다. 이메일 주소는 받지 않습니다.
+<strong>게임이 받는 정보</strong>: Google Play 게임즈의 플레이어 ID와 표시 이름. 기기 안에서 어느 계정에 저장했는지 구분하고 화면에 보여 주는 데 씁니다. 버전 1.4.9부터는 플레이어 ID를 <strong>되돌리기 어려운 값(해시)으로 바꾼 것</strong>만 이용 제한 확인을 위해 개발자의 서버로 보냅니다(아래 4번). 플레이어 ID 원본과 표시 이름은 보내지 않으며, 이메일 주소는 받지 않습니다.
 </li><li>
 <strong>Google이 처리하는 정보</strong>: 로그인과 저장을 제공하고 서비스를 개선하기 위해 Google이 게이머 프로필, 이용 분석 정보, 진단 정보를 수집할 수 있습니다.
 </li><li>
@@ -51,6 +51,7 @@ footer { margin-top:48px; color:var(--dim); font-size:.85rem; border-top:1px sol
 </li></ul>
 <h2>2. 인앱 결제</h2>
 <p>유료 상품의 결제는 <strong>Google Play 결제 시스템</strong>을 통해 처리됩니다. 결제 정보(카드 정보 등)는 Google이 처리하며, 개발자는 이를 받거나 저장하지 않습니다. 게임은 구매 여부를 확인하기 위해 Google Play로부터 구매 내역(상품 ID, 구매 토큰)만 받아 기기 안에 기록합니다.</p>
+<p>버전 1.4.9부터는 결제할 때 온라인 랭킹에서 쓰는 <strong>식별 번호의 해시</strong>를 주문에 함께 붙여 Google에 전달합니다. 개발자는 이 값으로 Google Play의 주문 정보(주문번호, 상품, 금액, 결제 시각, 결제·환불 상태)가 어느 랭킹 기록의 것인지 확인하고, 확인한 내용을 보관할 수 있습니다. 결제 문의 처리, 상품 지급 확인, 부정 이용 확인에만 씁니다. 이름·이메일·카드 정보는 붙이거나 보관하지 않습니다.</p>
 <h2>3. 광고</h2>
 <p>게임에는 이용자가 원할 때만 보는 <strong>보상형 광고</strong>가 포함되어 있으며, 광고는 <strong>Google AdMob</strong>이 제공합니다.</p>
 <ul><li>
@@ -75,11 +76,13 @@ Google이 파트너의 앱에서 정보를 사용하는 방식: <a href="https:/
 <h2>4. 온라인 랭킹과 결투</h2>
 <p>등반이 끝나면, 기록 검사를 통과한 기록이 다른 플레이어와 겨루는 온라인 랭킹에 자동으로 올라갑니다.</p>
 <ul><li>
-<strong>전송·저장되는 정보</strong>: 게임 안 닉네임(무작위로 정해지는 꾸밈말·호칭·번호), 전투력, 도달한 층, 레벨, 처치 수, 플레이 시간, 기록을 세운 날짜, 게임 버전, 그리고 이 기기에서 무작위로 만든 <strong>식별 번호를 변환한 값</strong>(해시). 이름·이메일·광고 ID·기기 정보는 보내지 않습니다. 식별 번호는 요청할 때 암호화되어 전송되며, 서버에는 변환한 값만 저장합니다.
+<strong>전송·저장되는 정보</strong>: 게임 안 닉네임(무작위로 정해지는 꾸밈말·호칭·번호), 전투력, 도달한 층, 레벨, 처치 수, 플레이 시간, 기록을 세운 날짜, 게임 버전, 그리고 이 기기에서 무작위로 만든 <strong>식별 번호를 변환한 값</strong>(해시). 이름·이메일·광고 ID·기기 모델은 보내지 않습니다. 식별 번호는 요청할 때 암호화되어 전송되며, 서버에는 변환한 값만 저장합니다.
 </li><li>
 <strong>결투(발할라)에 쓰는 정보</strong>: 최고 기록을 세웠을 때나 결투 기사를 등록할 때의 장비·스탯·스킬·외형, 결투 점수, 상대와 승패 기록.
 </li><li>
 <strong>부정 이용 확인에 쓰는 기록</strong>: 위 결투 정보를 보낼 때 게임 안 재화(잿빛 마석)를 얻고 쓴 양과 횟수, 가진 양, 강화·분해·뽑기 횟수, 게임 속도와 시계가 정상인지 확인한 기록(싸운 시간, 기준을 넘은 횟수·시간)이 함께 전송·저장됩니다. 3배속 상품의 구매가 Google Play에서 확인되지 않은 경우에는 그 표시만 함께 보내며, 그 밖의 구매 내역은 보내지 않습니다. 이 기록은 다른 플레이어에게 보이지 않습니다.
+</li><li>
+<strong>이용 제한 확인에 쓰는 값(버전 1.4.9부터)</strong>: 부정 이용으로 제한된 이용자가 앱을 다시 설치해 새 번호로 참여하는 것을 막기 위해, <strong>기기 식별자(Android ID)를 변환한 값</strong>과 Google Play 게임즈에 로그인한 경우 <strong>플레이어 ID를 변환한 값</strong>(모두 해시)을 랭킹·결투 요청과 함께 전송·저장합니다. 원래 식별자는 보내거나 저장하지 않습니다. PC에서는 기기 식별자를 쓰지 않습니다. 이 값은 이용 제한을 확인하는 데만 쓰고, 광고나 다른 앱에서의 추적에 쓰지 않으며, 다른 플레이어에게 보이지 않습니다. 가족과 함께 쓰거나 중고로 산 기기라서 잘못 제한됐다면 아래 문의 메일로 알려 주세요. 확인 후 풀어 드립니다.
 </li><li>
 <strong>받지 않은 기록</strong>: 검사를 통과하지 못해 서버가 받지 않은 기록은 부정 이용을 확인하기 위해 이유, 접속한 국가 코드와 함께 최근 5,000건까지만 보관합니다.
 </li><li>
@@ -91,7 +94,7 @@ Google이 파트너의 앱에서 정보를 사용하는 방식: <a href="https:/
 </li><li>
 <strong>처리 위탁·국외 이전</strong>: 랭킹 서버는 <strong>Cloudflare, Inc.</strong>(Cloudflare Workers·D1)에서 운영되며, 해외에 있는 서버에서 처리될 수 있습니다. 통신 과정에서 Cloudflare가 IP 주소를 보안·전송 목적으로 처리할 수 있으나, 개발자는 IP 주소를 저장하지 않습니다.
 </li><li>
-<strong>보유 기간</strong>: 랭킹 서비스를 운영하는 동안 보관하며, 삭제를 요청하면 지웁니다(아래 7번).
+<strong>보유 기간</strong>: 랭킹 서비스를 운영하는 동안 보관하며, 삭제를 요청하면 지웁니다(아래 7번). 단, 부정 이용으로 제한된 경우 제한을 유지하는 데 필요한 해시 값은 제한이 풀릴 때까지 보관할 수 있습니다.
 </li></ul>
 <h2>5. 인터넷 사용</h2>
 <p>게임은 인터넷 없이 플레이할 수 있습니다. 인터넷 연결은 Google Play 결제·구매 복원, 광고 재생, 온라인 랭킹·결투, 업데이트 확인, Google 계정 저장에 사용됩니다. 인터넷이 없을 때 세운 기록은 기기에 보관했다가 다음에 연결될 때 올라갑니다.</p>
@@ -105,7 +108,7 @@ Google이 파트너의 앱에서 정보를 사용하는 방식: <a href="https:/
 <p>개인정보에 관한 문의: jsm89771@naver.com</p>
 <hr>
 <h1>Privacy Policy — Knight of the Ashen Tower</h1>
-<p>Effective date: 2026-12-23 (description of records used to detect abuse added)<br>Developer: ashen dev.<br>Contact: jsm89771@naver.com</p>
+<p>Effective date: 2026-12-24 (from version 1.4.9: hashed device and account values used to enforce restrictions, and an ID attached to orders, added)<br>Developer: ashen dev.<br>Contact: jsm89771@naver.com</p>
 <ol><li>
 <strong>Information we collect</strong> — The developer does <strong>not directly collect or store</strong> any personal information (name, email, phone number, location, contacts, etc.). The game has no sign-up of its own; Google Play Games sign-in is used only for <strong>Google account save</strong>, which lets you continue on another phone or PC. Game progress (records, gear, skills, settings, a randomly generated in-game nickname, and the on-device ranking) is <strong>stored on your device</strong>. If Google backup is turned on for your phone, Android automatically backs this progress up to <strong>your own Google account</strong> and restores it when you reinstall or change phones; Google handles this backup and the developer cannot receive or view it. Only the records used for the <strong>online ranking and duels</strong> (4) are sent to the developer's ranking server. Google processes some information to provide purchases (2) and ads (3), as described below.
 <ul><li>
@@ -113,7 +116,7 @@ Google이 파트너의 앱에서 정보를 사용하는 방식: <a href="https:/
 </li><li>
 <em>Stored with Google</em>: the game progress above (including the random ID created by this game and markers for purchased items), the time of saving, the game version, and the device model name.
 </li><li>
-<em>Received by the game</em>: your Google Play Games player ID and display name, used only on your device to tell which account the save belongs to and to show it on screen. They are not sent to the developer's server, and the game does not receive your email address.
+<em>Received by the game</em>: your Google Play Games player ID and display name, used to tell which account the save belongs to and to show it on screen. From version 1.4.9, only a <strong>hashed value of the player ID</strong> is sent to the developer's server to enforce restrictions (see 4). The original player ID and display name are not sent, and the game does not receive your email address.
 </li><li>
 <em>Processed by Google</em>: Google may collect your gamer profile, analytics and diagnostics data to provide sign-in and saving and to improve its services.
 </li><li>
@@ -121,6 +124,9 @@ Google이 파트너의 앱에서 정보를 사용하는 방식: <a href="https:/
 </li></ul>
 </li><li>
 <strong>In-app purchases</strong> — Purchases are processed by <strong>Google Play Billing</strong>. Payment details are handled by Google; the developer never receives or stores them. The game only receives purchase records (product ID and purchase token) from Google Play to unlock purchased items, and keeps them on your device.
+<ul><li>
+<em>From version 1.4.9</em>: the <strong>hashed ID used for the online ranking</strong> is attached to your order and passed to Google when you buy an item. With it the developer can tell which ranking record a Google Play order (order number, item, amount, time, payment or refund status) belongs to, and may keep that information. It is used only to handle purchase inquiries, confirm delivery of items and detect abuse. Your name, email and card details are not attached or kept.
+</li></ul>
 </li><li>
 <strong>Ads</strong> — The game contains optional <strong>rewarded ads</strong> provided by <strong>Google AdMob</strong>, which play only when you choose to watch them.
 <ul><li>
@@ -143,11 +149,13 @@ Google Privacy Policy: <a href="https://policies.google.com/privacy">https://pol
 </li><li>
 <strong>Online ranking and duels</strong> — When a run ends, a record that passes the game's integrity check is posted automatically to the online ranking where players compete.
 <ul><li>
-<em>Information sent and stored</em>: your in-game nickname (a randomly generated title and number), power, floor reached, level, kills, play time, record date, game version, and a <strong>hashed value of a random ID created on this device</strong>. Your name, email, advertising ID and device information are not sent. The random ID is sent encrypted in transit with each request, and the server stores only the hashed value.
+<em>Information sent and stored</em>: your in-game nickname (a randomly generated title and number), power, floor reached, level, kills, play time, record date, game version, and a <strong>hashed value of a random ID created on this device</strong>. Your name, email, advertising ID and device model are not sent. The random ID is sent encrypted in transit with each request, and the server stores only the hashed value.
 </li><li>
 <em>Data used for duels (Valhalla)</em>: your gear, stats, skills and appearance when you set your best record or register a duel knight, your duel score, and your opponents and win/loss results.
 </li><li>
 <em>Records used to detect abuse</em>: along with the duel data above, the amounts and number of times in-game currency (Ashen Stones) was earned and spent, the amount held, the number of enhancements, dismantles and draws, and the results of checking that game speed and the clock are normal (time spent fighting, and how often and how long limits were exceeded) are sent and stored. If a purchase of the 3x speed item cannot be confirmed by Google Play, only a marker of that fact is included; no other purchase history is sent. These records are not shown to other players.
+</li><li>
+<em>Values used to enforce restrictions (from version 1.4.9)</em>: to stop players restricted for abuse from returning with a new ID by reinstalling the app, a <strong>hashed value of the device identifier (Android ID)</strong> and, if you are signed in to Google Play Games, a <strong>hashed value of your player ID</strong> are sent with ranking and duel requests and stored. The original identifiers are never sent or stored. The device identifier is not used on PC. These values are used only to check restrictions, never for advertising or tracking in other apps, and are not shown to other players. If you were restricted by mistake because the device is shared or second-hand, email us and we will review and lift it.
 </li><li>
 <em>Records not accepted</em>: records that fail the server's checks are kept, up to the latest 5,000, with the reason and the country code of the connection, to detect abuse.
 </li><li>
@@ -159,7 +167,7 @@ Google Privacy Policy: <a href="https://policies.google.com/privacy">https://pol
 </li><li>
 <em>Processor and international transfer</em>: the ranking server runs on <strong>Cloudflare, Inc.</strong> (Cloudflare Workers and D1) and may be processed on servers outside your country. Cloudflare may process your IP address for security and delivery; the developer does not store IP addresses.
 </li><li>
-<em>Retention</em>: kept while the ranking service runs, and deleted on request (see 7).
+<em>Retention</em>: kept while the ranking service runs, and deleted on request (see 7). If you are restricted for abuse, the hashed values needed to keep the restriction may be kept until it is lifted.
 </li></ul>
 </li><li>
 <strong>Internet use</strong> — The game can be played offline. The internet connection is used for Google Play purchases, restoring purchases, playing ads, the online ranking and duels, checking for updates, and Google account save. Records made offline are kept on the device and posted the next time you are online.
